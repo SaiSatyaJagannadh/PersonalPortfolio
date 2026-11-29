@@ -85,7 +85,7 @@
     .brand { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 700; letter-spacing: -.01em; white-space: nowrap; }
     .brand-mark { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; background: var(--grad); color: #07080d; font-size: 13px; font-weight: 800; }
     .nav-links { display: flex; list-style: none; gap: 2px; }
-    .nav-links a { font-size: 13.5px; color: var(--muted); padding: 7px 11px; border-radius: 9px; transition: color .15s, background .15s; }
+    .nav-links a { white-space: nowrap; font-size: 13.5px; color: var(--muted); padding: 7px 11px; border-radius: 9px; transition: color .15s, background .15s; }
     .nav-links a:hover, .nav-links a.active { color: var(--text); background: var(--border); }
     .nav-right { display: flex; gap: 6px; align-items: center; }
     .ibtn { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 10px; border: 1px solid var(--border); background: var(--card-solid); transition: border-color .15s, transform .15s; }
@@ -707,6 +707,45 @@
       .mail { flex-direction: column; padding: 14px; gap: 10px; }
       .role .rot { display: table; margin-top: 4px; }
     }
+    /* System design gallery */
+    .sd-wrap { position: relative; }
+    @media (min-width: 861px) { .nav-links a { padding: 7px 8px; font-size: 13px; } }
+    .sd-track { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 2px; padding: 4px 2px 18px; scrollbar-width: none; outline: none; }
+    .sd-track::-webkit-scrollbar { display: none; }
+    .sd-card { flex: 0 0 min(560px, 86vw); scroll-snap-align: start; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; transition: border-color .25s, transform .25s; }
+    .sd-card:hover { border-color: var(--border-2); transform: translateY(-3px); }
+    .sd-board { all: unset; cursor: zoom-in; display: block; position: relative; aspect-ratio: 16 / 10; background: #fff; border-bottom: 1px solid var(--border); }
+    .sd-board:focus-visible { outline: 2px solid var(--a2); outline-offset: -2px; }
+    .sd-board img { width: 100%; height: 100%; object-fit: contain; padding: 14px; display: block; }
+    .sd-board .sd-zoom { position: absolute; right: 12px; bottom: 12px; font: 600 11px var(--mono); letter-spacing: .04em; padding: 6px 10px; border-radius: 99px; background: rgba(7, 8, 13, .72); color: #fff; opacity: 0; transition: opacity .2s; }
+    .sd-card:hover .sd-zoom, .sd-board:focus-visible .sd-zoom { opacity: 1; }
+    :root:not([data-theme="light"]) .sd-board, :root:not([data-theme="light"]) .sd-box-img { background: #0f0f0f; }
+    :root:not([data-theme="light"]) .sd-board img, :root:not([data-theme="light"]) .sd-box-img img { filter: invert(.92) hue-rotate(180deg) contrast(1.05); }
+    .sd-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .sd-body h3 { font-family: var(--display); font-size: 21px; letter-spacing: -.02em; display: flex; align-items: baseline; gap: 10px; }
+    .sd-body h3 small { font: 500 12px var(--mono); color: var(--a1); }
+    .sd-body p { color: var(--muted); font-size: 14.5px; line-height: 1.55; }
+    .sd-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+    .sd-tags span { font: 500 11.5px var(--mono); padding: 4px 9px; border-radius: 99px; border: 1px solid var(--border-2); color: var(--muted); }
+    .sd-ctrl { display: flex; align-items: center; gap: 14px; margin-top: 6px; }
+    .sd-nav { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--border-2); background: var(--card-solid); color: var(--text); display: grid; place-items: center; cursor: pointer; transition: border-color .2s, opacity .2s; flex: none; }
+    .sd-nav svg { width: 20px; height: 20px; }
+    .sd-nav:hover { border-color: var(--a1); }
+    .sd-nav:disabled { opacity: .35; cursor: default; }
+    .sd-prog { flex: 1; height: 3px; border-radius: 3px; background: var(--border); overflow: hidden; }
+    .sd-prog span { display: block; height: 100%; width: 0; background: var(--grad); transition: width .3s; }
+    .sd-count { font: 500 13px var(--mono); color: var(--muted); min-width: 64px; text-align: center; }
+    .sd-box { margin: auto; width: min(1100px, 94vw); max-height: 92vh; border: 1px solid var(--border-2); border-radius: var(--radius); background: var(--card-solid); color: var(--text); padding: 0; overflow: auto; }
+    .sd-box::backdrop { background: rgba(4, 5, 10, .78); backdrop-filter: blur(6px); }
+    .sd-box-img { background: #fff; }
+    .sd-box-img img { display: block; width: 100%; max-height: 68vh; object-fit: contain; padding: 18px; }
+    .sd-box-meta { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; padding: 20px 24px 24px; }
+    .sd-box-meta .s-num { margin-bottom: 6px; }
+    .sd-box-meta h3 { font-family: var(--display); font-size: 26px; letter-spacing: -.02em; margin-bottom: 8px; }
+    .sd-box-meta p { color: var(--muted); max-width: 680px; margin-bottom: 12px; line-height: 1.6; }
+    .sd-box-nav { display: flex; gap: 10px; }
+    .sd-x { position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; border-radius: 50%; border: 0; background: rgba(7, 8, 13, .72); color: #fff; font-size: 15px; cursor: pointer; z-index: 1; }
+    @media (max-width: 640px) { .sd-box-meta { flex-direction: column; align-items: stretch; } .sd-box-nav { justify-content: flex-end; } }
   </style>
 </head>
 <body>
@@ -764,6 +803,7 @@
     <ul class="nav-links" id="navLinks">
       <li><a href="#about">About</a></li>
       <li><a href="#projects">Projects</a></li>
+      <li><a href="#designs">Designs</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#credentials">Credentials</a></li>
@@ -976,10 +1016,36 @@
       </div>
     </section>
 
+    <section id="designs">
+      <div class="container">
+        <div class="s-head rv">
+          <div><span class="s-num">03 / system design</span><h2>How I <span class="grad">design systems.</span></h2></div>
+          <p>12 high-level designs I worked through by hand, from Uber's ride matching to a real-time ad-click pipeline. Swipe through, or tap a board to zoom in.</p>
+        </div>
+        <div class="sd-wrap rv">
+          <div class="sd-track" id="sdTrack" tabindex="0" aria-label="System design gallery" role="region"></div>
+          <div class="sd-ctrl">
+            <button class="sd-nav" id="sdPrev" aria-label="Previous design"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="sd-prog"><span id="sdBar"></span></div>
+            <span class="sd-count mono" id="sdCount">01 / 12</span>
+            <button class="sd-nav" id="sdNext" aria-label="Next design"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <dialog class="sd-box" id="sdBox" aria-label="Design detail">
+        <button class="sd-x" id="sdClose" aria-label="Close">✕</button>
+        <div class="sd-box-img"><img id="sdBoxImg" alt=""></div>
+        <div class="sd-box-meta">
+          <div><span class="s-num" id="sdBoxNum"></span><h3 id="sdBoxTitle"></h3><p id="sdBoxText"></p><div class="sd-tags" id="sdBoxTags"></div></div>
+          <div class="sd-box-nav"><button class="sd-nav" id="sdBoxPrev" aria-label="Previous design"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="sd-nav" id="sdBoxNext" aria-label="Next design"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+        </div>
+      </dialog>
+    </section>
+
     <section id="experience">
       <div class="container">
         <div class="s-head rv">
-          <div><span class="s-num">03 / experience</span><h2>Where I've worked.</h2></div>
+          <div><span class="s-num">04 / experience</span><h2>Where I've worked.</h2></div>
           <p>The short version — full details on <a href="https://www.linkedin.com/in/saijagannadh/details/experience/" target="_blank" rel="noopener" style="color:var(--a2)">LinkedIn ↗</a></p>
         </div>
         <div class="xp">
@@ -1030,7 +1096,7 @@
     <section id="skills">
       <div class="container">
         <div class="s-head rv">
-          <div><span class="s-num">04 / toolbox</span><h2>Skills.</h2></div>
+          <div><span class="s-num">05 / toolbox</span><h2>Skills.</h2></div>
           <p>Every <span style="color:var(--a1)">↗</span> skill is clickable — it filters my projects to show where I used it.</p>
         </div>
         <div class="sk-grid" id="skGrid"></div>
@@ -1040,7 +1106,7 @@
     <section id="credentials">
       <div class="container">
         <div class="s-head rv">
-          <div><span class="s-num">05 / credentials</span><h2>Certified &amp; schooled.</h2></div>
+          <div><span class="s-num">06 / credentials</span><h2>Certified &amp; schooled.</h2></div>
         </div>
         <div class="cred">
           <div class="spot b rv">
@@ -1070,7 +1136,7 @@
     <section id="activity">
       <div class="container">
         <div class="s-head rv">
-          <div><span class="s-num">06 / activity</span><h2>Shipping <span class="grad">every day.</span></h2></div>
+          <div><span class="s-num">07 / activity</span><h2>Shipping <span class="grad">every day.</span></h2></div>
           <p>Live from my GitHub — contributions and latest pushes, refreshed daily by a GitHub Action.</p>
         </div>
         <div class="gh">
@@ -1098,7 +1164,7 @@
 
     <section id="contact" class="contact">
       <div class="container rv">
-        <div class="kicker">07 / contact — hiring for AI?</div>
+        <div class="kicker">08 / contact — hiring for AI?</div>
         <h2>Let's build<br><span class="grad">something smart.</span></h2>
         <div class="mail">
           <a href="mailto:saijagannadh0625@gmail.com">saijagannadh0625@gmail.com</a>
@@ -1629,6 +1695,68 @@
     render(); bindCards(); observe($$('.rv'));
     $('#yr').textContent = new Date().getFullYear();
     console.log('%cHey recruiter 👋  saijagannadh0625@gmail.com', 'font:600 14px Inter,sans-serif;color:#9b8cff');
+  })();
+  </script>
+  <script>
+  /* System design gallery */
+  (() => {
+    const track = document.getElementById('sdTrack');
+    if (!track) return;
+    const D = [
+      { k: 'uber', t: 'Uber', d: 'Ride matching service pairs riders with drivers while a location service writes driver pings into a geo-indexed store. Hard part: never offer one ride to two drivers, and absorb ~600k location updates/sec.', g: ['API Gateway', 'Geo index', 'Redis', 'Push (APN/FCM)'] },
+      { k: 'ticketmaster', t: 'Ticketmaster', d: 'Booking reserves a seat with a short-lived lock in Redis (TTL), so a seat can never be double-sold while payment is in flight. Search is cached at the CDN for hot events.', g: ['Distributed lock', 'Postgres', 'Search', 'CDN'] },
+      { k: 'twitter', t: 'Twitter', d: 'Tweet CRUD behind a rate-limited gateway, cache for the most-read tweets, CDN for media, and CDC into Elasticsearch so tweets, usernames and hashtags are searchable.', g: ['Fan-out', 'Cache', 'CDC', 'Elasticsearch'] },
+      { k: 'whatsapp', t: 'WhatsApp', d: 'Clients hold WebSockets to chat servers; a chat registry (ZooKeeper) knows which server owns which user, and pub/sub routes messages across servers. Offline users get an inbox.', g: ['WebSockets', 'Pub/Sub', 'ZooKeeper', 'S3'] },
+      { k: 'dropbox', t: 'Dropbox / Google Drive', d: 'Files go straight to S3 with pre-signed URLs, so the API never proxies bytes. Clients chunk files (~5 MB), fingerprint each chunk and only sync the chunks that changed.', g: ['Pre-signed URLs', 'Chunking', 'Delta sync', 'Event bus'] },
+      { k: 'googledocs', t: 'Google Docs', d: 'Edits stream over WebSockets to a doc-pinned server, are ordered with operational transforms (vs CRDTs), and compaction workers fold the operation log back into snapshots.', g: ['WebSockets', 'OT / CRDT', 'Message queue', 'Compaction'] },
+      { k: 'urlshortener', t: 'URL Shortener', d: 'A shortening service mints IDs from a global counter and Base62-encodes them into 6–8 characters; a separate redirect service serves 301/302s from cache.', g: ['Base62', 'Counter', 'Cache', 'Redirects'] },
+      { k: 'adclick', t: 'Ad Click Aggregator', d: 'Clicks stream into Kinesis (sharded by ad), Flink aggregates per-minute windows into an OLAP store, and a reconciliation job re-checks raw clicks to fix anything the stream missed.', g: ['Kinesis', 'Flink', 'OLAP', 'Reconciliation'] },
+      { k: 'youtube', t: 'YouTube', d: 'Uploads go directly to S3 in multipart chunks; an S3 event kicks off a chunker that cuts the video into short segments, and popular chunks are pushed to regional CDNs.', g: ['Multipart upload', 'S3 events', 'Transcoding', 'CDN'] },
+      { k: 'newsfeed', t: 'Facebook News Feed', d: 'Post, follow and feed services over DynamoDB with GSIs for creator and follower lookups. Feed workers precompute feeds on write, with a post cache for celebrity accounts.', g: ['DynamoDB', 'GSI', 'Precomputed feed', 'Redis'] },
+      { k: 'ratelimiter', t: 'Rate Limiter', d: 'Limiter sits in the API gateway and keeps a token bucket per client (IP, user or API key) in Redis. Over the limit returns 429; target is under 10 ms per check at ~1M req/s.', g: ['Token bucket', 'Redis', 'API Gateway', '429'] },
+      { k: 'livecomments', t: 'Facebook Live Comments', d: 'Comment service persists to a comments DB and fans new comments out to viewers. Picked Server-Sent Events over WebSockets: one-way, plain HTTP, ~200 ms broadcast.', g: ['SSE', 'Fan-out', 'Cache', 'Low latency'] }
+    ];
+    const n = D.length, pad = i => String(i + 1).padStart(2, '0');
+    const src = k => `./assets/images/system-design/${k}.webp`;
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    track.innerHTML = D.map((x, i) => `
+      <article class="sd-card">
+        <button class="sd-board" data-i="${i}" aria-label="Open ${esc(x.t)} design"><img src="${src(x.k)}" alt="Hand-drawn high-level design: ${esc(x.t)}" loading="lazy" decoding="async"><span class="sd-zoom">tap to zoom</span></button>
+        <div class="sd-body"><h3><small>${pad(i)}</small>${esc(x.t)}</h3><p>${esc(x.d)}</p><div class="sd-tags">${x.g.map(t => `<span>${esc(t)}</span>`).join('')}</div></div>
+      </article>`).join('');
+    const cards = [...track.children], prev = document.getElementById('sdPrev'), next = document.getElementById('sdNext');
+    const bar = document.getElementById('sdBar'), count = document.getElementById('sdCount');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const cur = () => { const l = track.scrollLeft; let b = 0, bd = 1e9; cards.forEach((c, i) => { const d = Math.abs(c.offsetLeft - track.offsetLeft - l); if (d < bd) { bd = d; b = i; } }); return b; };
+    const go = i => { i = Math.max(0, Math.min(n - 1, i)); track.scrollTo({ left: cards[i].offsetLeft - track.offsetLeft, behavior: reduce ? 'auto' : 'smooth' }); };
+    const sync = () => {
+      const max = track.scrollWidth - track.clientWidth, i = cur();
+      const end = track.scrollLeft >= max - 4;
+      count.textContent = `${pad(end ? n - 1 : i)} / ${pad(n - 1)}`;
+      bar.style.width = (max > 0 ? Math.max(8, track.scrollLeft / max * 100) : 100) + '%';
+      prev.disabled = track.scrollLeft <= 4; next.disabled = end;
+    };
+    prev.onclick = () => go(cur() - 1); next.onclick = () => go(cur() + 1);
+    track.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
+    track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(cur() + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur() - 1); } });
+    addEventListener('resize', sync); sync();
+
+    const box = document.getElementById('sdBox'); let at = 0;
+    const show = i => {
+      at = (i + n) % n; const x = D[at];
+      const img = document.getElementById('sdBoxImg'); img.src = src(x.k); img.alt = 'Hand-drawn high-level design: ' + x.t;
+      document.getElementById('sdBoxNum').textContent = `${pad(at)} / ${pad(n - 1)} · system design`;
+      document.getElementById('sdBoxTitle').textContent = x.t;
+      document.getElementById('sdBoxText').textContent = x.d;
+      document.getElementById('sdBoxTags').innerHTML = x.g.map(t => `<span>${esc(t)}</span>`).join('');
+    };
+    track.addEventListener('click', e => { const b = e.target.closest('.sd-board'); if (!b) return; show(+b.dataset.i); if (box.showModal) box.showModal(); else box.setAttribute('open', ''); });
+    document.getElementById('sdClose').onclick = () => box.close();
+    document.getElementById('sdBoxPrev').onclick = () => show(at - 1);
+    document.getElementById('sdBoxNext').onclick = () => show(at + 1);
+    box.addEventListener('click', e => { if (e.target === box) box.close(); });
+    box.addEventListener('keydown', e => { if (e.key === 'ArrowRight') show(at + 1); if (e.key === 'ArrowLeft') show(at - 1); });
+    box.addEventListener('close', () => go(at));
   })();
   </script>
 </body>
