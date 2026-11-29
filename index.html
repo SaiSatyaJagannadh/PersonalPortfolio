@@ -744,6 +744,22 @@
     .sd-box-meta h3 { font-family: var(--display); font-size: 26px; letter-spacing: -.02em; margin-bottom: 8px; }
     .sd-box-meta p { color: var(--muted); max-width: 680px; margin-bottom: 12px; line-height: 1.6; }
     .sd-box-nav { display: flex; gap: 10px; }
+    .sd-refs { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .sd-refs-l { font: 500 11.5px var(--mono); color: var(--faint); margin-right: 2px; }
+    .sd-ref { all: unset; cursor: zoom-in; width: 72px; height: 42px; border-radius: 8px; overflow: hidden; border: 1px solid var(--border-2); background: #fff; transition: border-color .2s, transform .2s; }
+    .sd-ref:hover, .sd-ref:focus-visible { border-color: var(--a1); transform: translateY(-2px); }
+    .sd-ref img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .sd-box-img { position: relative; }
+    .sd-box-img.shot { background: #fff !important; }
+    .sd-box-img.shot img { filter: none !important; padding: 10px; }
+    .sd-kind { position: absolute; left: 14px; top: 14px; font: 600 11px var(--mono); padding: 5px 10px; border-radius: 99px; background: rgba(7, 8, 13, .72); color: #fff; }
+    .sd-thumbs { display: flex; gap: 8px; padding: 12px 24px 0; overflow-x: auto; }
+    .sd-thumbs button { all: unset; cursor: pointer; flex: none; width: 96px; height: 56px; border-radius: 8px; overflow: hidden; border: 2px solid transparent; background: #fff; opacity: .6; transition: opacity .2s, border-color .2s; }
+    .sd-thumbs button.on { opacity: 1; border-color: var(--a1); }
+    .sd-thumbs button:not(.shot) img { padding: 4px; }
+    :root:not([data-theme="light"]) .sd-thumbs button:not(.shot) { background: #0f0f0f; }
+    :root:not([data-theme="light"]) .sd-thumbs button:not(.shot) img { filter: invert(.92) hue-rotate(180deg); }
+    .sd-thumbs img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .sd-x { position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; border-radius: 50%; border: 0; background: rgba(7, 8, 13, .72); color: #fff; font-size: 15px; cursor: pointer; z-index: 1; }
     @media (max-width: 640px) { .sd-box-meta { flex-direction: column; align-items: stretch; } .sd-box-nav { justify-content: flex-end; } }
   </style>
@@ -1020,7 +1036,7 @@
       <div class="container">
         <div class="s-head rv">
           <div><span class="s-num">03 / system design</span><h2>How I <span class="grad">design systems.</span></h2></div>
-          <p>12 high-level designs I worked through by hand, from Uber's ride matching to a real-time ad-click pipeline. Swipe through, or tap a board to zoom in.</p>
+          <p>12 high-level designs I worked through by hand, from Uber's ride matching to a real-time ad-click pipeline. Swipe through, tap a board to zoom in, and flip to the whiteboard screenshots I saved at the end of each one.</p>
         </div>
         <div class="sd-wrap rv">
           <div class="sd-track" id="sdTrack" tabindex="0" aria-label="System design gallery" role="region"></div>
@@ -1034,7 +1050,8 @@
       </div>
       <dialog class="sd-box" id="sdBox" aria-label="Design detail">
         <button class="sd-x" id="sdClose" aria-label="Close">✕</button>
-        <div class="sd-box-img"><img id="sdBoxImg" alt=""></div>
+        <div class="sd-box-img" id="sdBoxStage"><img id="sdBoxImg" alt=""><span class="sd-kind" id="sdBoxKind"></span></div>
+        <div class="sd-thumbs" id="sdBoxThumbs"></div>
         <div class="sd-box-meta">
           <div><span class="s-num" id="sdBoxNum"></span><h3 id="sdBoxTitle"></h3><p id="sdBoxText"></p><div class="sd-tags" id="sdBoxTags"></div></div>
           <div class="sd-box-nav"><button class="sd-nav" id="sdBoxPrev" aria-label="Previous design"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="sd-nav" id="sdBoxNext" aria-label="Next design"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
@@ -1703,26 +1720,28 @@
     const track = document.getElementById('sdTrack');
     if (!track) return;
     const D = [
-      { k: 'uber', t: 'Uber', d: 'Ride matching service pairs riders with drivers while a location service writes driver pings into a geo-indexed store. Hard part: never offer one ride to two drivers, and absorb ~600k location updates/sec.', g: ['API Gateway', 'Geo index', 'Redis', 'Push (APN/FCM)'] },
-      { k: 'ticketmaster', t: 'Ticketmaster', d: 'Booking reserves a seat with a short-lived lock in Redis (TTL), so a seat can never be double-sold while payment is in flight. Search is cached at the CDN for hot events.', g: ['Distributed lock', 'Postgres', 'Search', 'CDN'] },
+      { k: 'uber', r: 2, t: 'Uber', d: 'Ride matching service pairs riders with drivers while a location service writes driver pings into a geo-indexed store. Hard part: never offer one ride to two drivers, and absorb ~600k location updates/sec.', g: ['API Gateway', 'Geo index', 'Redis', 'Push (APN/FCM)'] },
+      { k: 'ticketmaster', r: 2, t: 'Ticketmaster', d: 'Booking reserves a seat with a short-lived lock in Redis (TTL), so a seat can never be double-sold while payment is in flight. Search is cached at the CDN for hot events.', g: ['Distributed lock', 'Postgres', 'Search', 'CDN'] },
       { k: 'twitter', t: 'Twitter', d: 'Tweet CRUD behind a rate-limited gateway, cache for the most-read tweets, CDN for media, and CDC into Elasticsearch so tweets, usernames and hashtags are searchable.', g: ['Fan-out', 'Cache', 'CDC', 'Elasticsearch'] },
       { k: 'whatsapp', t: 'WhatsApp', d: 'Clients hold WebSockets to chat servers; a chat registry (ZooKeeper) knows which server owns which user, and pub/sub routes messages across servers. Offline users get an inbox.', g: ['WebSockets', 'Pub/Sub', 'ZooKeeper', 'S3'] },
-      { k: 'dropbox', t: 'Dropbox / Google Drive', d: 'Files go straight to S3 with pre-signed URLs, so the API never proxies bytes. Clients chunk files (~5 MB), fingerprint each chunk and only sync the chunks that changed.', g: ['Pre-signed URLs', 'Chunking', 'Delta sync', 'Event bus'] },
+      { k: 'dropbox', r: 2, t: 'Dropbox / Google Drive', d: 'Files go straight to S3 with pre-signed URLs, so the API never proxies bytes. Clients chunk files (~5 MB), fingerprint each chunk and only sync the chunks that changed.', g: ['Pre-signed URLs', 'Chunking', 'Delta sync', 'Event bus'] },
       { k: 'googledocs', t: 'Google Docs', d: 'Edits stream over WebSockets to a doc-pinned server, are ordered with operational transforms (vs CRDTs), and compaction workers fold the operation log back into snapshots.', g: ['WebSockets', 'OT / CRDT', 'Message queue', 'Compaction'] },
       { k: 'urlshortener', t: 'URL Shortener', d: 'A shortening service mints IDs from a global counter and Base62-encodes them into 6–8 characters; a separate redirect service serves 301/302s from cache.', g: ['Base62', 'Counter', 'Cache', 'Redirects'] },
       { k: 'adclick', t: 'Ad Click Aggregator', d: 'Clicks stream into Kinesis (sharded by ad), Flink aggregates per-minute windows into an OLAP store, and a reconciliation job re-checks raw clicks to fix anything the stream missed.', g: ['Kinesis', 'Flink', 'OLAP', 'Reconciliation'] },
-      { k: 'youtube', t: 'YouTube', d: 'Uploads go directly to S3 in multipart chunks; an S3 event kicks off a chunker that cuts the video into short segments, and popular chunks are pushed to regional CDNs.', g: ['Multipart upload', 'S3 events', 'Transcoding', 'CDN'] },
+      { k: 'youtube', r: 2, t: 'YouTube', d: 'Uploads go directly to S3 in multipart chunks; an S3 event kicks off a chunker that cuts the video into short segments, and popular chunks are pushed to regional CDNs.', g: ['Multipart upload', 'S3 events', 'Transcoding', 'CDN'] },
       { k: 'newsfeed', t: 'Facebook News Feed', d: 'Post, follow and feed services over DynamoDB with GSIs for creator and follower lookups. Feed workers precompute feeds on write, with a post cache for celebrity accounts.', g: ['DynamoDB', 'GSI', 'Precomputed feed', 'Redis'] },
       { k: 'ratelimiter', t: 'Rate Limiter', d: 'Limiter sits in the API gateway and keeps a token bucket per client (IP, user or API key) in Redis. Over the limit returns 429; target is under 10 ms per check at ~1M req/s.', g: ['Token bucket', 'Redis', 'API Gateway', '429'] },
-      { k: 'livecomments', t: 'Facebook Live Comments', d: 'Comment service persists to a comments DB and fans new comments out to viewers. Picked Server-Sent Events over WebSockets: one-way, plain HTTP, ~200 ms broadcast.', g: ['SSE', 'Fan-out', 'Cache', 'Low latency'] }
+      { k: 'livecomments', r: 1, t: 'Facebook Live Comments', d: 'Comment service persists to a comments DB and fans new comments out to viewers. Picked Server-Sent Events over WebSockets: one-way, plain HTTP, ~200 ms broadcast.', g: ['SSE', 'Fan-out', 'Cache', 'Low latency'] }
     ];
     const n = D.length, pad = i => String(i + 1).padStart(2, '0');
     const src = k => `./assets/images/system-design/${k}.webp`;
+    const refs = x => Array.from({ length: x.r || 0 }, (_, j) => `./assets/images/system-design/refs/${x.k}-${j + 1}.webp`);
+    const pics = x => [src(x.k), ...refs(x)];
     const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     track.innerHTML = D.map((x, i) => `
       <article class="sd-card">
         <button class="sd-board" data-i="${i}" aria-label="Open ${esc(x.t)} design"><img src="${src(x.k)}" alt="Hand-drawn high-level design: ${esc(x.t)}" loading="lazy" decoding="async"><span class="sd-zoom">tap to zoom</span></button>
-        <div class="sd-body"><h3><small>${pad(i)}</small>${esc(x.t)}</h3><p>${esc(x.d)}</p><div class="sd-tags">${x.g.map(t => `<span>${esc(t)}</span>`).join('')}</div></div>
+        <div class="sd-body"><h3><small>${pad(i)}</small>${esc(x.t)}</h3><p>${esc(x.d)}</p>${x.r ? `<div class="sd-refs"><span class="sd-refs-l">Whiteboard screenshots</span>${refs(x).map((u, j) => `<button class="sd-ref" data-i="${i}" data-j="${j + 1}" aria-label="Open ${esc(x.t)} screenshot ${j + 1}"><img src="${u}" alt="" loading="lazy" decoding="async"></button>`).join('')}</div>` : ''}<div class="sd-tags">${x.g.map(t => `<span>${esc(t)}</span>`).join('')}</div></div>
       </article>`).join('');
     const cards = [...track.children], prev = document.getElementById('sdPrev'), next = document.getElementById('sdNext');
     const bar = document.getElementById('sdBar'), count = document.getElementById('sdCount');
@@ -1741,21 +1760,36 @@
     track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(cur() + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur() - 1); } });
     addEventListener('resize', sync); sync();
 
-    const box = document.getElementById('sdBox'); let at = 0;
-    const show = i => {
-      at = (i + n) % n; const x = D[at];
-      const img = document.getElementById('sdBoxImg'); img.src = src(x.k); img.alt = 'Hand-drawn high-level design: ' + x.t;
+    const box = document.getElementById('sdBox'), stage = document.getElementById('sdBoxStage'), thumbs = document.getElementById('sdBoxThumbs'); let at = 0, pic = 0;
+    const showPic = j => {
+      const x = D[at], all = pics(x); pic = Math.max(0, Math.min(all.length - 1, j));
+      const img = document.getElementById('sdBoxImg'); img.src = all[pic];
+      img.alt = pic ? `${x.t} whiteboard screenshot ${pic}` : 'Hand-drawn high-level design: ' + x.t;
+      stage.classList.toggle('shot', pic > 0);
+      document.getElementById('sdBoxKind').textContent = pic ? `screenshot ${pic} / ${all.length - 1}` : 'my sketch';
+      [...thumbs.children].forEach((t, k) => t.classList.toggle('on', k === pic));
+    };
+    const show = (i, j = 0) => {
+      at = (i + n) % n; const x = D[at], all = pics(x);
+      thumbs.hidden = all.length < 2;
+      thumbs.innerHTML = all.map((u, k) => `<button class="${k ? 'shot' : ''}" aria-label="${k ? 'Screenshot ' + k : 'My sketch'}"><img src="${u}" alt=""></button>`).join('');
+      [...thumbs.children].forEach((t, k) => t.onclick = () => showPic(k));
+      showPic(j);
       document.getElementById('sdBoxNum').textContent = `${pad(at)} / ${pad(n - 1)} · system design`;
       document.getElementById('sdBoxTitle').textContent = x.t;
       document.getElementById('sdBoxText').textContent = x.d;
       document.getElementById('sdBoxTags').innerHTML = x.g.map(t => `<span>${esc(t)}</span>`).join('');
     };
-    track.addEventListener('click', e => { const b = e.target.closest('.sd-board'); if (!b) return; show(+b.dataset.i); if (box.showModal) box.showModal(); else box.setAttribute('open', ''); });
+    track.addEventListener('click', e => { const b = e.target.closest('.sd-board, .sd-ref'); if (!b) return; show(+b.dataset.i, +(b.dataset.j || 0)); if (box.showModal) box.showModal(); else box.setAttribute('open', ''); });
     document.getElementById('sdClose').onclick = () => box.close();
     document.getElementById('sdBoxPrev').onclick = () => show(at - 1);
     document.getElementById('sdBoxNext').onclick = () => show(at + 1);
     box.addEventListener('click', e => { if (e.target === box) box.close(); });
-    box.addEventListener('keydown', e => { if (e.key === 'ArrowRight') show(at + 1); if (e.key === 'ArrowLeft') show(at - 1); });
+    box.addEventListener('keydown', e => {
+      const last = pics(D[at]).length - 1;
+      if (e.key === 'ArrowRight') pic < last ? showPic(pic + 1) : show(at + 1);
+      if (e.key === 'ArrowLeft') pic > 0 ? showPic(pic - 1) : show(at - 1);
+    });
     box.addEventListener('close', () => go(at));
   })();
   </script>
