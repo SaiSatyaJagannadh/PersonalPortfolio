@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Doddipatla Sai Satya Jagannadh (DJ) — AI Engineer</title>
-  <meta name="description" content="DJ — Tech Engineer at UBS building LLM apps, RAG systems and AI agents. LangGraph, MCP, Azure, AWS. 43 projects, 14 live demos, 380+ LeetCode problems solved.">
+  <meta name="description" content="DJ — Tech Engineer at UBS building LLM apps, RAG systems and AI agents. LangGraph, MCP, Azure, AWS. 47 projects, 17 live demos, 380+ LeetCode problems solved.">
   <meta property="og:title" content="Doddipatla Sai Satya Jagannadh (DJ) — AI Engineer">
   <meta property="og:description" content="LLM apps, RAG pipelines, agentic systems and reliable production ops. Tech Engineer @ UBS · MS CS @ CSUF.">
   <meta property="og:type" content="website">
@@ -311,6 +311,16 @@
     .lc-live { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; color: var(--a3); text-transform: none; letter-spacing: 0; }
     .lc-live .d { width: 6px; height: 6px; border-radius: 50%; background: var(--a3); animation: ping 1.8s infinite; }
     .ab-viz { grid-column: span 5; }
+    /* Highlighted project: UnderCover (FDE) */
+    .ab-fde { grid-column: span 12; display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: center; border-color: var(--a1); }
+    .ab-fde h4 { font-size: clamp(20px, 2.4vw, 28px); line-height: 1.2; margin: 10px 0 8px; }
+    .ab-fde p { color: var(--muted); font-size: 14.5px; line-height: 1.6; }
+    .ab-fde .impact { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+    .ab-fde .impact span { font-size: 13px; padding: 5px 10px; border-radius: 9px; border: 1px solid var(--border-2); color: var(--muted); }
+    .ab-fde .impact b { color: var(--a3); }
+    .ab-fde .fde-cta { display: flex; flex-wrap: wrap; gap: 10px; }
+    .ab-fde .fde-note { font-size: 12.5px; margin-top: 10px; }
+    .ab-fde img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--border-2); }
 
     /* Projects */
     .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
@@ -667,7 +677,7 @@
       .b-intro { grid-column: span 4; grid-row: auto; }
       .b-stat, .b-now, .b-loc { grid-column: span 2; }
       .b-lc, .b-viz, .b-focus { grid-column: span 4; }
-      .ab-me, .ab-code, .ab-twin, .ab-how, .ab-lc, .ab-viz { grid-column: span 12; }
+      .ab-me, .ab-code, .ab-twin, .ab-how, .ab-lc, .ab-viz, .ab-fde { grid-column: span 12; } .ab-fde { grid-template-columns: 1fr; }
       .cap { grid-column: span 6; }
       .proj, .proj.hero-p { grid-column: span 6; }
       .sk-grid { grid-template-columns: repeat(2, 1fr); }
@@ -911,8 +921,8 @@
             <p class="ab-bio">4+ years across software, cloud and AI — from Azure data platforms for Microsoft at Infosys to AI automation and production reliability at UBS. MS CS from <a href="https://www.fullerton.edu" target="_blank" rel="noopener">CSUF</a> (3.9 GPA). I like hard problems with a live URL at the end.</p>
             <div class="ab-stats">
               <a href="#experience"><b class="grad" data-count="4" data-suffix="+">4+</b><span>years</span></a>
-              <a href="#projects" data-jump="all"><b class="grad" data-count="40" id="statProj">40</b><span>projects</span></a>
-              <a href="#projects" data-jump="live"><b class="grad" data-count="11" id="statLive">11</b><span>live demos</span></a>
+              <a href="#projects" data-jump="all"><b class="grad" data-count="47" id="statProj">47</b><span>projects</span></a>
+              <a href="#projects" data-jump="live"><b class="grad" data-count="17" id="statLive">17</b><span>live demos</span></a>
               <a href="https://leetcode.com/u/saijagannadh0625/" target="_blank" rel="noopener"><b class="grad" data-count="381" id="statLc">381</b><span>leetcode</span></a>
             </div>
             <div class="ab-links">
@@ -996,6 +1006,21 @@
             <span class="cap-go"><b data-catn="live">0</b> live demos →</span>
           </button>
 
+          <div class="spot b ab-fde rv">
+            <div>
+              <div class="b-label"><span class="d"></span>★ highlighted project · forward deployed engineering</div>
+              <h4>UnderCover — AI agents that decide insurance claims</h4>
+              <p>A claims platform on AWS for a fictional travel insurer. A swarm of LangGraph agents works the queue, people sign off the big payouts, and a Copilot works alongside the claims handlers.</p>
+              <div class="impact"><span><b>25</b> agents at once</span><span><b>$1,000+</b> needs human sign-off</span><span><b>300+</b> tests</span></div>
+              <div class="fde-cta">
+                <a class="btn btn-glow btn-sm" href="https://github.com/SaiSatyaJagannadh/undercover_FDE" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg> See the code</a>
+                <a class="btn btn-sm" href="https://7mod5xryrkxjvwcn7ex75gch7u0gluxk.lambda-url.us-east-1.on.aws/" target="_blank" rel="noopener"><svg><use href="#i-play"/></svg> Live app</a>
+              </div>
+              <p class="fde-note">The live app opens on a handler sign-in. Built on Ed Donner's AI FDE course.</p>
+            </div>
+            <img src="./assets/previews/undercover-wide.webp" alt="UnderCover claims dashboard with the Copilot asking a handler to sign off a payout" width="1440" height="720" loading="lazy" decoding="async">
+          </div>
+
           <a class="spot b ab-lc rv" href="https://leetcode.com/u/saijagannadh0625/" target="_blank" rel="noopener" id="lcCard">
             <div class="b-label"><svg width="13" height="13"><use href="#i-lc"/></svg>leetcode · saijagannadh0625 ↗<span class="lc-live" id="lcUpd"><span class="d"></span>synced</span></div>
             <div class="lc-wrap">
@@ -1034,10 +1059,10 @@
       <div class="container">
         <div class="s-head rv">
           <div><span class="s-num">02 / work</span><h2>Everything I've <span class="grad">built.</span></h2></div>
-          <p>43 projects from my GitHub — agents, RAG, LLM apps, data platforms and full-stack. Click a card to open it, a tag to filter.</p>
+          <p>47 projects from my GitHub — agents, RAG, LLM apps, data platforms and full-stack. Click a card to open it, a tag to filter.</p>
         </div>
         <div class="p-bar rv"><div class="filters" id="filters" role="tablist" aria-label="Filter projects"></div>
-          <label class="psearch"><svg aria-hidden="true"><use href="#ic-search"/></svg><input id="pq" type="search" placeholder="Search 43 projects — try “LangGraph”" aria-label="Search projects"></label></div>
+          <label class="psearch"><svg aria-hidden="true"><use href="#ic-search"/></svg><input id="pq" type="search" placeholder="Search 47 projects — try “LangGraph”" aria-label="Search projects"></label></div>
         <div class="tag-filter" id="tagFilter">Showing projects using <b id="tagName"></b><button id="clearTag">clear ✕</button></div>
         <div class="p-grid" id="pgrid"></div>
         <div class="p-more"><button class="btn btn-glow" id="showAll" hidden></button><a class="btn" href="https://github.com/SaiSatyaJagannadh?tab=repositories" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg> Browse all repositories</a></div>
@@ -1155,7 +1180,7 @@
             <a class="edu" href="https://srkrec.edu.in" target="_blank" rel="noopener"><b>B.Tech Information Technology</b><div class="r"><span>SRKR Engineering College ↗</span><span>2016 – 2020</span></div><div class="gpa">GPA 3.4 / 4.0</div></a>
             <div class="resume-box">
               <a class="btn btn-glow" href="./Sai_Jagannadh_Resume.pdf" download><svg><use href="#i-dl"/></svg> Download resume</a>
-              <a class="btn" href="https://drive.google.com/file/d/1MVxJ3ye5SOAkK6B8lw5bs61_Q7KfGbyo/view" target="_blank" rel="noopener"><svg><use href="#i-ext"/></svg> View on Drive</a>
+              <a class="btn" href="./Sai_Jagannadh_Resume.pdf" target="_blank" rel="noopener"><svg><use href="#i-ext"/></svg> View resume</a>
             </div>
           </div>
         </div>
@@ -1239,6 +1264,7 @@
     /* Projects */
     const GH = 'https://github.com/SaiSatyaJagannadh/';
     const P = [
+      {"r": "undercover_FDE", "t": "UnderCover", "dm": "fin", "sub": "AI claims platform on AWS · FDE project", "d": "Up to 25 LangGraph agents work a fictional travel insurer's claims queue and approve or decline with a written reason. Approvals over $1,000 wait for a person, and a Copilot helps the handlers. Built on Ed Donner's AI FDE course; the live app needs a sign-in.", "tags": ["LangGraph", "AWS Bedrock", "AgentCore", "MCP", "AWS Lambda", "FastAPI", "React", "Supabase"], "c": "agents", "ic": "agent", "s": 10, "im": [["25", "claim agents at once"], ["300+", "tests"]], "live": "https://7mod5xryrkxjvwcn7ex75gch7u0gluxk.lambda-url.us-east-1.on.aws/", "sh": ["undercover-1"]},
       {"r": "FinanceAToZ-DJ", "t": "FinFreedom AI", "dm": "fin", "sub": "Finance A–Z · 6-agent financial planner on AWS", "d": "Add your US and India accounts and six AI agents analyze the portfolio in parallel: a written report, allocation charts, a FIRE / retirement projection and growth picks for your risk profile, in about a minute. A chat answers from your real holdings, and anyone can score a US or NSE/BSE stock without signing up.", "tags": ["OpenAI Agents SDK", "AWS Bedrock", "AWS Lambda", "SQS", "Aurora Postgres", "Next.js", "FastAPI", "Terraform", "LangFuse"], "c": "agents", "ic": "chart", "s": 10, "im": [["6", "agents in parallel"], ["~1 min", "portfolio → full report"], ["US + 🇮🇳", "markets"]], "live": "https://d1n70aw5kbc7vt.cloudfront.net"},
       {"r": "RAG_Pipeline", "t": "Expense Compliance Agent", "dm": "fin", "sub": "Production RAG + MCP", "d": "An HR agent that reads company policy, approves or rejects expense claims, and cites the exact clause behind every decision.", "tags": ["LangGraph", "MCP", "pgvector", "Redis", "FastAPI", "Docker"], "c": "rag", "ic": "receipt", "s": 10, "im": [["3", "MCP tools"], ["rerank", "+ semantic cache"]], "live": "https://employee-expenses-tracking-agent.streamlit.app/"},
       {"r": "agents-main", "t": "Multi-Agent Frameworks Lab", "sub": "Framework comparison", "d": "The same problems built on OpenAI Agents SDK, CrewAI, LangGraph, AutoGen and MCP, including an autonomous trading floor on custom MCP servers.", "tags": ["CrewAI", "AutoGen", "LangGraph", "MCP", "OpenAI", "Gradio"], "c": "agents", "ic": "agent", "s": 9, "im": [["5", "agent frameworks"]]},
@@ -1249,10 +1275,13 @@
       {"r": "FinAI", "t": "FinAI", "dm": "fin", "sub": "Financial AI agents", "d": "Five independent scoring engines blended into BUY / HOLD / SELL, with an AI analyst agent that shows its working.", "tags": ["LangChain", "Node.js", "React", "Streamlit"], "c": "agents", "ic": "chart", "s": 9, "im": [["5", "scoring engines"], ["23", "tests passing"]], "live": "https://finai-stock-analysis.streamlit.app/", "sh": ["finai-1"]},
       {"r": "AI-HealthCare-Chatbot-System_Cerebras", "t": "Cerebras Healthcare Chatbot", "dm": "health", "sub": "Llama 3 wafer-scale inference", "d": "Medical Q&A with document upload and hospital lookup, migrated from GPT-3.5 to Llama 3 on wafer-scale inference.", "tags": ["Llama 3", "LangChain", "Pinecone", "Flask"], "c": "rag", "ic": "health", "s": 8, "im": [["-70%", "latency"], ["4x", "faster than GPT-3.5"]]},
       {"r": "Resume_ATSandRolDesc", "t": "Resume ATS Optimizer", "sub": "LangGraph multi-node agent", "d": "Tailors a resume to any job description with a before/after ATS score, and a validator that blocks any fabricated fact.", "tags": ["LangGraph", "OpenAI", "Python", "Streamlit"], "c": "agents", "ic": "doc", "s": 8, "im": [["0", "invented facts allowed"]], "live": "https://resume--ats--score.streamlit.app/", "sh": ["resume-1"]},
+      {"r": "L3-Support-Agent", "t": "Support Assist", "sub": "L1 / L2 / L3 support agent", "d": "Answers support questions from company documents with citations, checks logs and similar tickets, and raises a ticket only after the user approves. A proof of concept on built-in sample data.", "tags": ["LangGraph", "OpenAI", "Streamlit", "FastAPI", "Python"], "c": "agents", "ic": "chat", "s": 8, "im": [["cited", "answers"], ["human", "approves every ticket"]], "live": "https://l3-support-agent-ddrirzbefrw8lstzr46ocn.streamlit.app/"},
+      {"r": "Credit_Card_Offers", "t": "Card Offers", "dm": "fin", "sub": "Every card offer in one place", "d": "Collects the card-linked offers on my credit cards, tells me which card to pay with, and emails me before offers expire. A personal app with a private login.", "tags": ["Streamlit", "Playwright", "Supabase", "GitHub Actions", "Python"], "c": "llm", "ic": "receipt", "s": 8},
       {"r": "HSA_Receipt_Store", "t": "HSAVault", "dm": "fin", "sub": "Vision-LLM receipt vault", "d": "A vision model extracts receipt fields into a Google Sheets ledger; receipts live in your own Drive.", "tags": ["Streamlit", "Google APIs", "Python"], "c": "llm", "ic": "receipt", "s": 8, "im": [["248", "tests"]], "live": "https://hsavault-sai.streamlit.app/"},
       {"r": "Customer_Retention_Prediction", "t": "Churn Prediction MLOps", "sub": "XGBoost to API to AWS", "d": "Raw CSV to a containerized, data-quality-gated churn API on ECS Fargate, every run tracked in MLflow.", "tags": ["XGBoost", "MLflow", "FastAPI", "Docker", "AWS"], "c": "data", "ic": "chart", "s": 8, "im": [["0.82", "recall"], ["4ms", "inference"]], "live": "https://customer-retention-churn.streamlit.app/", "sh": ["churn-1"]},
       {"r": "leetcode_visualization", "t": "LeetViz", "sub": "My LeetCode visualizer", "d": "Watch 150 interview problems execute one line at a time: pointers, hash maps, trees and recursion animated from real traces.", "tags": ["Python", "Next.js", "Streamlit", "JavaScript"], "c": "web", "ic": "code", "s": 8, "im": [["52K", "traced steps"], ["18", "patterns"]], "live": "https://leetviz-traces.streamlit.app", "sh": ["leetviz-1"]},
       {"r": "Personal_Portfolio_Chatbot", "t": "Talk to My Resume", "sub": "Tool-calling Gradio chatbot", "d": "An AI version of DJ that answers recruiter questions from his LinkedIn profile and pushes a phone alert when someone shares contact details.", "tags": ["OpenAI", "Gradio", "Python"], "c": "llm", "ic": "chat", "s": 7, "live": "https://huggingface.co/spaces/saijaganandh/Custom_Personal_Portfolio_Chatbot", "sh": ["chatbot-1"]},
+      {"r": "Pdf_other_compressions", "t": "PDF Toolkit", "sub": "32 PDF tools in one app", "d": "Merge, split, compress, OCR, convert, sign, redact and compare PDFs. Compression shows the real size at every level before you choose, and files are deleted right after processing.", "tags": ["Python", "Streamlit"], "c": "web", "ic": "doc", "s": 7, "im": [["32", "PDF tools"]], "live": "https://dj-pdf-tool-kit.streamlit.app"},
       {"r": "F1_Race_Databricks", "t": "Formula 1 Lakehouse", "sub": "Databricks, Delta Lake", "d": "PySpark and Spark SQL workflows on Azure Databricks with Delta Lake, Unity Catalog and ADF.", "tags": ["Databricks", "PySpark", "ADF", "Azure"], "c": "data", "ic": "race", "s": 7},
       {"r": "stock_market_kafka_dataengineering_project", "t": "Kafka Stock Streaming", "dm": "fin", "sub": "Real-time pipeline on AWS", "d": "A Python producer streams market data through Kafka into S3, cataloged by Glue and queried in Athena.", "tags": ["Kafka", "AWS", "Python"], "c": "data", "ic": "stream", "s": 7},
       {"r": "AI_learning", "t": "Log Agent Harness", "dm": "sec", "sub": "Agent loop from scratch", "d": "A framework-free agent harness for debugging logs, with the tool-use loop, safety brakes, skills and an eval suite made explicit.", "tags": ["Claude", "Python"], "c": "agents", "ic": "terminal", "s": 7},
@@ -1320,7 +1349,7 @@
         <rect class="ln2 ty t1" x="228" y="78" width="130" height="6" rx="3"/><rect class="ln2 ty t2" x="228" y="94" width="112" height="6" rx="3"/><rect class="ln2 ty t3" x="228" y="110" width="90" height="6" rx="3"/>
         <g class="cite"><rect x="320" y="128" width="42" height="20" rx="6"/>${tx(341, 142, '[3]', 'mt c b')}</g>`;
       if (k === 'chart') return `${[48, 80, 62, 110, 92, 130, 118].map((h, i) => `<rect class="br" style="animation-delay:${i * .12}s" x="${30 + i * 34}" y="${170 - h}" width="22" height="${h}" rx="4"/>`).join('')}
-        <path class="sp" d="M272 150 L300 120 L326 132 L352 84 L378 60"/><circle class="sd" cx="378" cy="60" r="5"/>${tx(272, 36, (T[0] || '') + ' · live', 'mt')}`;
+        <path class="sp" d="M272 150 L300 120 L326 132 L352 84 L378 60"/><circle class="sd" cx="378" cy="60" r="5"/>${tx(272, 36, (T[0] || '') + (p.live ? ' · live' : ''), 'mt')}`;
       if (k === 'pipe') { const st = T.slice(0, 4); while (st.length < 3) st.push('out'); const w = 360 / st.length;
         return `${st.map((l, i) => `<rect class="nd st s${i}" style="animation-delay:${i * .6}s" x="${22 + i * w}" y="78" width="${w - 30}" height="44" rx="10"/>${tx(22 + i * w + (w - 30) / 2, 104, l.length > 11 ? l.slice(0, 10) + '…' : l, 'mt c')}${i < st.length - 1 ? `<path class="fl" d="M${22 + i * w + w - 28} 100 H${22 + (i + 1) * w - 2}"/>` : ''}`).join('')}
         <rect class="trk" x="22" y="150" width="356" height="6" rx="3"/><rect class="pg" x="22" y="150" width="356" height="6" rx="3"/>${tx(22, 40, '$ run pipeline --repo ' + p.r.slice(0, 22), 'mt')}`; }
